@@ -311,6 +311,161 @@ document.addEventListener("click", (e) => {
   swatch.classList.add("active");
 });
 
+const outfitPresets = {
+  'black-tee': {
+    label: 'تيشيرت أسود أوفرسايز',
+    tag: 'Street Daily',
+    title: 'طقم التيشيرت الأسود الأوفرسايز',
+    img: 'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=800&q=80',
+    desc: 'تيشيرت قطن تقيل أسود + بنطلون كارجو رمادي أو زيتي + سنيكرز أبيض أو أسود سادة.',
+    items: ['Heavyweight Black Tee', 'Relaxed Cargo', 'Clean Sneakers']
+  },
+  'grey-hoodie': {
+    label: 'هودي رمادي ستريت وير',
+    tag: 'Winter Cozy',
+    title: 'طقم الهودي الرمادي الشتوي',
+    img: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80',
+    desc: 'هودي رمادي بوكسي خامة تقيلة + بنطلون أسود واسع (Relaxed Fit) + كاب بسيط.',
+    items: ['Boxy Grey Hoodie', 'Black Relaxed Pants', 'Minimal Cap']
+  },
+  'cargo': {
+    label: 'بنطلون كارجو أسود/زيتي',
+    tag: 'Utility Fit',
+    title: 'طقم الكارجو العملي',
+    img: 'https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=800&q=80',
+    desc: 'بنطلون كارجو بجيوب جانبية + تيشيرت أبيض أو أسود + جاكيت أو هودي مفتوح.',
+    items: ['Cargo Pants', 'Essential Tee', 'Open Layer']
+  },
+  'zip-hoodie': {
+    label: 'هودي بسوستة (Zip-up)',
+    tag: 'Layered Look',
+    title: 'طقم الهودي السوستة (Layered)',
+    img: 'https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=800&q=80',
+    desc: 'سويتشيرت بسوستة مفتوح فوق تيشيرت أبيض سادة + بنطلون جينز غامق أو سويت بانتس.',
+    items: ['Zip-up Sweatshirt', 'White Base Tee', 'Dark Denim / Sweatpants']
+  },
+  'bomber-look': {
+    label: 'جاكيت بومبر ستريت',
+    tag: 'Night Out',
+    title: 'طقم الجاكيت البومبر',
+    img: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80',
+    desc: 'جاكيت بومبر + تيشيرت أسود تقيل + بنطلون أسود مستقيم أو كارجو.',
+    items: ['Bomber Jacket', 'Black Tee', 'Straight / Cargo Pants']
+  },
+  'gym-street': {
+    label: 'ستايل جيم وكاجوال يومي',
+    tag: 'Gym & Go',
+    title: 'طقم الجيم والمشاوير السريعة',
+    img: 'https://images.unsplash.com/photo-1552902865-b72c031ac5ea?auto=format&fit=crop&w=800&q=80',
+    desc: 'سويت بانتس قطن مريح + تيشيرت أوفرسايز أو سويتشيرت راوند + حذاء رياضي مريح.',
+    items: ['Heavy Sweatpants', 'Oversized Top', 'Training Shoes']
+  }
+};
+
+function openToolModal(toolType) {
+  const modal = document.getElementById('toolModal');
+  const body = document.getElementById('toolModalBody');
+  if (!modal || !body) return;
+
+  if (toolType === 'matcher') {
+    const buttonsHtml = Object.entries(outfitPresets)
+      .map(
+        ([key, preset]) => `
+        <button class="matcher-card-btn" onclick="renderMatcherResult('${key}', this)">
+          <span>${preset.label}</span>
+          <small>${preset.tag}</small>
+        </button>
+      `
+      )
+      .join('');
+
+    body.innerHTML = `
+      <h3 class="tool-title">OUTFIT MATCHER</h3>
+      <p class="tool-subtitle">اختار الاستايل وهتشوف شكل الطقم وتنسيقه الكامل</p>
+      <div class="matcher-grid">${buttonsHtml}</div>
+      <div id="matcherResult" class="tool-result-box">دوس على أي استايل من فوق عشان يظهرلك شكل الطقم وتفاصيله.</div>
+    `;
+  } else if (toolType === 'size') {
+    body.innerHTML = `
+      <h3 class="tool-title">SIZE & FIT GUIDE</h3>
+      <p class="tool-subtitle">اكتب طولك ووزنك وهنقولك المقاس الأنسب لقصّة VEXA</p>
+      <div class="tool-input-row">
+        <input type="number" id="userHeight" placeholder="الطول (سم) مثلاً 175">
+        <input type="number" id="userWeight" placeholder="الوزن (كجم) مثلاً 72">
+      </div>
+      <button class="tool-primary-btn" style="width:100%;" onclick="calculateVexaSize()">احسب مقاسي</button>
+      <div id="sizeResult" class="tool-result-box">المقاسات مصممة بقصّة مريحة (Relaxed / Boxy Fit).</div>
+    `;
+  } else if (toolType === 'bundles') {
+    body.innerHTML = `
+      <h3 class="tool-title">BUNDLE DEALS</h3>
+      <p class="tool-subtitle">عروض الباكدجات الجاهزة وتوفير أكتر في الأوردر</p>
+      <div class="tool-result-box" style="margin-top:0;">
+        <strong>🔥 باكدج الطقم الكامل:</strong><br>
+        هودي + بنطلون كارجو بسعر مميز + شحن مخفض.<br><br>
+        <strong>⚡ باكدج الـ 2 تيشيرت أوفرسايز:</strong><br>
+        اختار لونين من التشكيلة واستفيد بخصم الباكدج.
+      </div>
+      <button class="tool-primary-btn" style="width:100%; margin-top:12px;" onclick="closeToolModal()">فهمت، ارجع للأقسام</button>
+    `;
+  }
+
+  modal.classList.add('active');
+}
+
+function closeToolModal() {
+  const modal = document.getElementById('toolModal');
+  if (modal) modal.classList.remove('active');
+}
+
+function closeToolOutside(event) {
+  if (event.target && event.target.id === 'toolModal') {
+    closeToolModal();
+  }
+}
+
+function renderMatcherResult(itemKey, btnEl) {
+  document.querySelectorAll('.matcher-card-btn').forEach(btn => btn.classList.remove('selected'));
+  if (btnEl) btnEl.classList.add('selected');
+
+  const box = document.getElementById('matcherResult');
+  const preset = outfitPresets[itemKey];
+  if (!box || !preset) return;
+
+  const tagsHtml = preset.items.map(item => `<span class="outfit-tag">${item}</span>`).join('');
+
+  box.className = '';
+  box.innerHTML = `
+    <div class="outfit-preview-card">
+      <img src="${preset.img}" alt="${preset.title}" class="outfit-preview-img" loading="lazy">
+      <div class="outfit-preview-body">
+        <strong>${preset.title}</strong>
+        <p style="margin-top:6px; color:#d4d4d8;">${preset.desc}</p>
+        <div class="outfit-tags">${tagsHtml}</div>
+      </div>
+    </div>
+  `;
+}
+
+function calculateVexaSize() {
+  const height = Number(document.getElementById('userHeight')?.value);
+  const weight = Number(document.getElementById('userWeight')?.value);
+  const box = document.getElementById('sizeResult');
+  if (!box) return;
+
+  if (!height || !weight) {
+    box.innerHTML = 'من فضلك اكتب الطول والوزن الأول عشان نحسبلك المقاس صح.';
+    return;
+  }
+
+  let recommended = 'L';
+  if (weight < 62 && height < 170) recommended = 'S';
+  else if (weight < 74 && height <= 178) recommended = 'M';
+  else if (weight <= 88 && height <= 186) recommended = 'L';
+  else recommended = 'XL';
+
+  box.innerHTML = `<strong>المقاس المرشح ليك: ${recommended}</strong><br>لو بتحب اللبس أوسع بزيادة (Extra Oversized) خد مقاس أعلى درجة واحدة.`;
+}
 
 
 
