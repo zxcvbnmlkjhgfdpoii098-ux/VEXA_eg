@@ -72,34 +72,38 @@
 
 
 
-    <!-- 1. قسم الأقسام بصور خلفية بدلاً من النص -->
-    <section id="categories" class="categories">
-        <h2 class="section-title">SHOP BY CATEGORY</h2>
-        <div class="category-grid">
-            
-            <!-- كارت قسم 1 -->
-            <div class="category-card cat-1">
-                <div class="category-overlay">
-                    <h3>TOPS & TEES</h3>
-                    <a href="#products" class="cat-btn">SHOP NOW</a>
-                </div>
-            </div>
+<!-- قسم الكروت التفاعلية -->
+<section id="categories" class="categories">
+  <h2 class="section-title">SHOP BY CATEGORY</h2>
+  <div class="category-grid">
 
-            <!-- كارت قسم 2 -->
-            <div class="category-card cat-2">
-                <div class="category-overlay">
-                    <h3>HOODIES & SWEATSHIRTS</h3>
-                    <a href="#products" class="cat-btn">SHOP NOW</a>
-                </div>
-            </div>
+    <!-- كارت 1: OUTFIT MATCHER -->
+    <div class="category-card cat-1" onclick="openToolModal('matcher')">
+      <div class="category-overlay">
+        <h3>OUTFIT MATCHER</h3>
+        <span class="card-action">EXPLORE TOOL</span>
+      </div>
+    </div>
 
-            <!-- كارت قسم 3 -->
-            <div class="category-card cat-3">
-                <div class="category-overlay">
-                    <h3>BOTTOMS & PANTS</h3>
-                    <a href="#products" class="cat-btn">SHOP NOW</a>
-                </div>
-            </div>
+    <!-- كارت 2: SIZE & FIT GUIDE -->
+    <div class="category-card cat-2" onclick="openToolModal('size')">
+      <div class="category-overlay">
+        <h3>SIZE & FIT GUIDE</h3>
+        <span class="card-action">CHECK FIT</span>
+      </div>
+    </div>
+
+    <!-- كارت 3: BUNDLE DEALS -->
+    <div class="category-card cat-3" onclick="openToolModal('bundles')">
+      <div class="category-overlay">
+        <h3>BUNDLE DEALS</h3>
+        <span class="card-action">VIEW OFFERS</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
 
         </div>
     </section>
@@ -349,7 +353,14 @@
   </div>
 </div>
 
-  
+  <!-- نافذة التفاعل الخاصة بكل كارت -->
+<div id="toolModal" class="tool-modal" onclick="closeToolOutside(event)">
+  <div class="tool-modal-box">
+    <button class="tool-close-btn" onclick="closeToolModal()">✕</button>
+    <div id="toolModalBody"></div>
+  </div>
+</div>
+
 </body>
 </html>
                               
