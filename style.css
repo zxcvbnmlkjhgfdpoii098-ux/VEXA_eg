@@ -718,3 +718,84 @@ footer {
   cursor: pointer;
 }
 
+/* شبكة اختيارات منسق الأطقم */
+.matcher-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.matcher-card-btn {
+  background: #202024;
+  color: #ffffff;
+  border: 1px solid #34343a;
+  border-radius: 12px;
+  padding: 10px;
+  text-align: right;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.matcher-card-btn span {
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.matcher-card-btn small {
+  font-size: 11px;
+  color: #a1a1aa;
+}
+
+.matcher-card-btn:hover,
+.matcher-card-btn.selected {
+  background: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+}
+
+.matcher-card-btn.selected small {
+  color: #3f3f46;
+}
+
+/* بطاقة معاينة الطقم بالصورة */
+.outfit-preview-card {
+  background: #1b1b20;
+  border: 1px solid #2e2e36;
+  border-radius: 14px;
+  overflow: hidden;
+  margin-top: 12px;
+}
+
+.outfit-preview-img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  display: block;
+}
+
+.outfit-preview-body {
+  padding: 14px;
+  line-height: 1.7;
+  font-size: 13.5px;
+}
+
+.outfit-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.outfit-tag {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11.5px;
+}
+
