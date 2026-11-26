@@ -582,3 +582,139 @@ footer {
   transform: scale(1.18);
   box-shadow: 0 0 0 2px #ffffff, 0 0 0 3.5px #111111;
 }
+
+/* شكل الكروت والتفاعل عليها */
+.category-card {
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.category-card:active {
+  transform: scale(0.98);
+}
+
+.card-action {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  border-bottom: 2px solid #ffffff;
+  padding-bottom: 3px;
+}
+
+/* النافذة المنبثقة التفاعلية */
+.tool-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(4px);
+  z-index: 999;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.tool-modal.active {
+  display: flex;
+}
+
+.tool-modal-box {
+  background: #141416;
+  color: #ffffff;
+  width: 100%;
+  max-width: 460px;
+  max-height: 85vh;
+  overflow-y: auto;
+  border-radius: 18px;
+  padding: 20px;
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.tool-close-btn {
+  position: sticky;
+  top: 0;
+  float: left;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  border: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.tool-title {
+  font-size: 20px;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.tool-subtitle {
+  font-size: 13px;
+  color: #b0b0b8;
+  margin-bottom: 16px;
+}
+
+.tool-option-btn {
+  width: 100%;
+  text-align: right;
+  background: #202024;
+  color: #fff;
+  border: 1px solid #34343a;
+  padding: 12px 14px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.tool-option-btn:hover,
+.tool-option-btn.selected {
+  background: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+}
+
+.tool-result-box {
+  background: #1b1b20;
+  border: 1px solid #2e2e36;
+  border-radius: 12px;
+  padding: 14px;
+  margin-top: 12px;
+  line-height: 1.7;
+  font-size: 13.5px;
+}
+
+.tool-input-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.tool-input-row input {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #3a3a42;
+  background: #1f1f24;
+  color: #fff;
+  font-size: 14px;
+}
+
+.tool-primary-btn {
+  background: #ffffff;
+  color: #000000;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
